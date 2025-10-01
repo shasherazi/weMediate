@@ -91,7 +91,7 @@ export default function SellerNewForm() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="product">Product Description</Label>
+          <Label htmlFor="product">Product Name</Label>
           <Input
             id="product"
             type="text"
@@ -117,9 +117,9 @@ export default function SellerNewForm() {
             placeholder="Amount in PKR"
           />
           <small className="block text-xs text-gray-600 mt-1">
-            <span>Commission (1%): Rs. {commission}</span>
-            <br />
             <span>Total (You will receive): Rs. {parsedPrice || 0}</span>
+            <br />
+            <span>Commission (1%): Rs. {commission}</span>
             <br />
             <span>Total (Buyer pays): Rs. {total}</span>
           </small>
