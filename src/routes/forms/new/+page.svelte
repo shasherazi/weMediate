@@ -1,4 +1,6 @@
 <script lang="ts">
+  let sellerDiscordUsername = $state<string>('');
+  let product = $state<string>('');
   let price = $state<number>(0);
   // Minimum commission of 1 PKR or 1% of the price
   let commission = $derived(price <= 0 ? 0 : Math.max(1, Math.ceil(price * 0.01)));
@@ -7,7 +9,7 @@
 
 <div class="flex min-h-screen flex-col items-center pt-16">
   <div class="max-w-lg">
-    <h1 class="mb-2 text-2xl font-bold">Start a New Transaction</h1>
+    <h1 class="mb-2 text-2xl font-bold">Start a New Deal</h1>
     <p class="mb-4 text-sm text-secondary-600-400">
       Enter your details accurately. You will not be able to edit these later. After completing the
       form, you’ll get an form ID to share with your buyer.
@@ -15,13 +17,25 @@
 
     <form class="space-y-4">
       <label class="label">
-        <span class="label-text"> Your Discord username </span>
-        <input type="text" class="input" placeholder="shasherazi" required />
+        <span class="label-text"> Your Discord Username </span>
+        <input
+          type="text"
+          class="input"
+          placeholder="shasherazi"
+          required
+          bind:value={sellerDiscordUsername}
+        />
       </label>
 
       <label class="label">
-        <span class="label-text">Product Name</span>
-        <input type="text" class="input" placeholder="Logitech MX Master 4" required />
+        <span class="label-text">Product</span>
+        <input
+          type="text"
+          class="input"
+          placeholder="Logitech MX Master 4"
+          required
+          bind:value={product}
+        />
       </label>
 
       <label class="label">
@@ -45,7 +59,7 @@
         <span>Total (Buyer pays): Rs. {totalBuyerPays || 0}</span>
       </small>
 
-      <button type="submit" class="btn preset-filled-primary-500 w-full"> Create Transaction </button>
+      <button type="submit" class="btn w-full preset-filled-primary-500">Create Deal</button>
     </form>
   </div>
 </div>
