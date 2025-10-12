@@ -1,13 +1,16 @@
 <script lang="ts">
+  import { PUBLIC_API_BASE_URL } from '$env/static/public';
+
   let sellerDiscordUsername = $state<string>('');
   let product = $state<string>('');
   let price = $state<number>(0);
   // Minimum commission of 1 PKR or 1% of the price
   let commission = $derived(price <= 0 ? 0 : Math.max(1, Math.ceil(price * 0.01)));
   let totalBuyerPays = $derived(price + commission);
+  console.log(PUBLIC_API_BASE_URL);
 </script>
 
-<div class="flex min-h-screen flex-col items-center pt-16">
+<div class="flex min-h-screen flex-col items-center p-4 pt-16">
   <div class="max-w-lg">
     <h1 class="mb-2 text-2xl font-bold">Start a New Deal</h1>
     <p class="mb-4 text-sm text-secondary-600-400">

@@ -8,7 +8,7 @@
   let buyerDiscordUsername = $state<string>('');
 </script>
 
-<div class="flex min-h-screen flex-col items-center pt-16">
+<div class="flex min-h-screen flex-col items-center pt-16 p-4">
   <div class="max-w-lg">
     <h1 class="mb-2 text-2xl font-bold">Deal Confirmation</h1>
     <p class="mb-4 text-sm text-secondary-600-400">
@@ -59,7 +59,7 @@
         >
       </small>
 
-      <button type="submit" class="btn w-full preset-filled-primary-500"> Confirm & Submit </button>
+      <button type="submit" class="btn w-full preset-filled-primary-500"> Confirm &amp Submit </button>
     </form>
   </div>
 </div>
