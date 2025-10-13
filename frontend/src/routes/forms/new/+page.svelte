@@ -1,13 +1,57 @@
 <script lang="ts">
   import { PUBLIC_API_BASE_URL } from '$env/static/public';
+  import { goto } from '$app/navigation';
+  import { LucideCopy } from 'lucide-svelte';
+
+  let isCopied = $state<boolean>(false);
+  let submitState = $state<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   let sellerDiscordUsername = $state<string>('');
   let product = $state<string>('');
   let price = $state<number>(0);
+  let dealId = $state<string>('placeholder deal id');
+
   // Minimum commission of 1 PKR or 1% of the price
   let commission = $derived(price <= 0 ? 0 : Math.max(1, Math.ceil(price * 0.01)));
   let totalBuyerPays = $derived(price + commission);
-  console.log(PUBLIC_API_BASE_URL);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(`http://localhost:5173/forms/${dealId}`);
+      isCopied = true;
+      setTimeout(() => (isCopied = false), 2000); // Reset after 2s
+    } catch (err) {
+      console.error('Failed to copy!', err);
+    }
+  }
+
+  async function handleSubmit(event: Event) {
+    event.preventDefault();
+
+    if (submitState === 'submitting') return;
+    submitState = 'submitting';
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/deals/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        seller_discord_id: sellerDiscordUsername.trim(),
+        product,
+        price,
+        commission
+      })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log(data);
+      dealId = data.deal_id;
+      submitState = 'success';
+      return;
+    } else {
+      submitState = 'error'; // Add this!
+      console.error('Failed to create deal:', response.statusText);
+    }
+  }
 </script>
 
 <div class="flex min-h-screen flex-col items-center p-4 pt-16">
@@ -18,7 +62,7 @@
       form, you’ll get an form ID to share with your buyer.
     </p>
 
-    <form class="space-y-4">
+    <form class="space-y-4" onsubmit={handleSubmit} aria-live="polite">
       <label class="label">
         <span class="label-text"> Your Discord Username </span>
         <input
@@ -62,7 +106,49 @@
         <span>Total (Buyer pays): Rs. {totalBuyerPays || 0}</span>
       </small>
 
-      <button type="submit" class="btn w-full preset-filled-primary-500">Create Deal</button>
+      {#if submitState === 'error'}
+        <p class="text-sm text-error-700-300">Something went wrong. Please try again.</p>
+      {/if}
+
+      {#if submitState === 'submitting'}
+        <p class="text-sm text-secondary-600-400">Creating deal...</p>
+      {/if}
+
+      {#if submitState === 'success'}
+        <p class="text-sm text-success-700-300">Deal created successfully!</p>
+      {/if}
+
+      {#if submitState === 'idle' || submitState === 'error'}
+        <button type="submit" class="btn w-full preset-filled-primary-500">Create Deal</button>
+      {/if}
     </form>
+
+    {#if submitState === 'success'}
+      <div class="mt-8 w-full max-w-lg card preset-filled-surface-100-900 p-6">
+        <h2 class="mb-4 text-lg font-bold">Deal ID</h2>
+
+        <div class="flex items-center justify-between rounded-md bg-surface-200-800 p-4 font-mono">
+          <a
+            href={`http://localhost:5173/forms/${dealId}`}
+            class="truncate text-sm underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {`http://localhost:5173/forms/${dealId}`}
+          </a>
+          {#if isCopied}
+            <span class="text-sm text-success-700-300">Copied!</span>
+          {:else}
+            <button class="btn-ghost btn btn-sm" onclick={handleCopy} aria-label="Copy Deal ID">
+              <LucideCopy class="h-4 w-4" />
+            </button>
+          {/if}
+        </div>
+
+        <p class="mt-4 text-sm">
+          Share this code with your buyer so that they can also fill their info
+        </p>
+      </div>
+    {/if}
   </div>
 </div>
