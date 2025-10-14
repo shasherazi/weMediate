@@ -1,0 +1,240 @@
+]11;?\]10;?\
+   FastAPI   Starting development server 🚀
+ 
+             Searching for package file structure from directories with __init__.py files
+ERROR    Import error: No module named 'config'                                            
+WARNING  Ensure all the package directories have an __init__.py file                       
+
+╭─────────────────────────── Traceback (most recent call last) ───────────────────────────╮
+│ /home/shasherazi/programming/we-mediate/backend/.venv/lib/python3.13/site-packages/fast │
+│ api_cli/cli.py:279 in dev                                                               │
+│                                                                                         │
+│   276 │                                                                                 │
+│   277 │   Otherwise, it uses the first [bold]FastAPI[/bold] app found in the imported m │
+│   278 │   """                                                                           │
+│ ❱ 279 │   _run(                                                                         │
+│   280 │   │   path=path,                                                                │
+│   281 │   │   host=host,                                                                │
+│   282 │   │   port=port,                                                                │
+│                                                                                         │
+│ ╭──────────────────── locals ────────────────────╮                                      │
+│ │                 app = None                     │                                      │
+│ │          entrypoint = None                     │                                      │
+│ │ forwarded_allow_ips = None                     │                                      │
+│ │                host = '127.0.0.1'              │                                      │
+│ │                path = PosixPath('app/main.py') │                                      │
+│ │                port = 8000                     │                                      │
+│ │       proxy_headers = True                     │                                      │
+│ │              reload = True                     │                                      │
+│ │           root_path = ''                       │                                      │
+│ ╰────────────────────────────────────────────────╯                                      │
+│                                                                                         │
+│ /home/shasherazi/programming/we-mediate/backend/.venv/lib/python3.13/site-packages/fast │
+│ api_cli/cli.py:118 in _run                                                              │
+│                                                                                         │
+│   115 │   │   │   if entrypoint:                                                        │
+│   116 │   │   │   │   import_data = get_import_data_from_import_string(entrypoint)      │
+│   117 │   │   │   else:                                                                 │
+│ ❱ 118 │   │   │   │   import_data = get_import_data(path=path, app_name=app)            │
+│   119 │   │   except FastAPICLIException as e:                                          │
+│   120 │   │   │   toolkit.print_line()                                                  │
+│   121 │   │   │   toolkit.print(f"[error]{e}")                                          │
+│                                                                                         │
+│ ╭───────────────────────────────────── locals ──────────────────────────────────────╮   │
+│ │                 app = None                                                        │   │
+│ │             command = 'dev'                                                       │   │
+│ │          entrypoint = None                                                        │   │
+│ │ forwarded_allow_ips = None                                                        │   │
+│ │                host = '127.0.0.1'                                                 │   │
+│ │                path = PosixPath('app/main.py')                                    │   │
+│ │                port = 8000                                                        │   │
+│ │       proxy_headers = True                                                        │   │
+│ │              reload = True                                                        │   │
+│ │           root_path = ''                                                          │   │
+│ │         server_type = 'development'                                               │   │
+│ │             toolkit = <rich_toolkit.toolkit.RichToolkit object at 0x723a953096a0> │   │
+│ │             workers = None                                                        │   │
+│ ╰───────────────────────────────────────────────────────────────────────────────────╯   │
+│                                                                                         │
+│ /home/shasherazi/programming/we-mediate/backend/.venv/lib/python3.13/site-packages/fast │
+│ api_cli/discover.py:126 in get_import_data                                              │
+│                                                                                         │
+│   123 │   │   raise FastAPICLIException(f"Path does not exist {path}")                  │
+│   124 │   mod_data = get_module_data_from_path(path)                                    │
+│   125 │   sys.path.insert(0, str(mod_data.extra_sys_path))                              │
+│ ❱ 126 │   use_app_name = get_app_name(mod_data=mod_data, app_name=app_name)             │
+│   127 │                                                                                 │
+│   128 │   import_string = f"{mod_data.module_import_str}:{use_app_name}"                │
+│   129                                                                                   │
+│                                                                                         │
+│ ╭────────────────────────────────────── locals ───────────────────────────────────────╮ │
+│ │ app_name = None                                                                     │ │
+│ │ mod_data = ModuleData(                                                              │ │
+│ │            │   module_import_str='app.main',                                        │ │
+│ │            │                                                                        │ │
+│ │            extra_sys_path=PosixPath('/home/shasherazi/programming/we-mediate/backe… │ │
+│ │            │   module_paths=[                                                       │ │
+│ │            │   │                                                                    │ │
+│ │            PosixPath('/home/shasherazi/programming/we-mediate/backend/app'),        │ │
+│ │            │   │                                                                    │ │
+│ │            PosixPath('/home/shasherazi/programming/we-mediate/backend/app/main.py') │ │
+│ │            │   ]                                                                    │ │
+│ │            )                                                                        │ │
+│ │     path = PosixPath('app/main.py')                                                 │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                         │
+│ /home/shasherazi/programming/we-mediate/backend/.venv/lib/python3.13/site-packages/fast │
+│ api_cli/discover.py:70 in get_app_name                                                  │
+│                                                                                         │
+│    67                                                                                   │
+│    68 def get_app_name(*, mod_data: ModuleData, app_name: Union[str, None] = None) -> s │
+│    69 │   try:                                                                          │
+│ ❱  70 │   │   mod = importlib.import_module(mod_data.module_import_str)                 │
+│    71 │   except (ImportError, ValueError) as e:                                        │
+│    72 │   │   logger.error(f"Import error: {e}")                                        │
+│    73 │   │   logger.warning(                                                           │
+│                                                                                         │
+│ ╭────────────────────────────────────── locals ───────────────────────────────────────╮ │
+│ │ app_name = None                                                                     │ │
+│ │ mod_data = ModuleData(                                                              │ │
+│ │            │   module_import_str='app.main',                                        │ │
+│ │            │                                                                        │ │
+│ │            extra_sys_path=PosixPath('/home/shasherazi/programming/we-mediate/backe… │ │
+│ │            │   module_paths=[                                                       │ │
+│ │            │   │                                                                    │ │
+│ │            PosixPath('/home/shasherazi/programming/we-mediate/backend/app'),        │ │
+│ │            │   │                                                                    │ │
+│ │            PosixPath('/home/shasherazi/programming/we-mediate/backend/app/main.py') │ │
+│ │            │   ]                                                                    │ │
+│ │            )                                                                        │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                         │
+│ /usr/lib/python3.13/importlib/__init__.py:88 in import_module                           │
+│                                                                                         │
+│    85 │   │   │   if character != '.':                                                  │
+│    86 │   │   │   │   break                                                             │
+│    87 │   │   │   level += 1                                                            │
+│ ❱  88 │   return _bootstrap._gcd_import(name[level:], package, level)                   │
+│    89                                                                                   │
+│    90                                                                                   │
+│    91 _RELOADING = {}                                                                   │
+│                                                                                         │
+│ ╭─────── locals ───────╮                                                                │
+│ │   level = 0          │                                                                │
+│ │    name = 'app.main' │                                                                │
+│ │ package = None       │                                                                │
+│ ╰──────────────────────╯                                                                │
+│ in _gcd_import:1387                                                                     │
+│ ╭─────── locals ───────╮                                                                │
+│ │   level = 0          │                                                                │
+│ │    name = 'app.main' │                                                                │
+│ │ package = None       │                                                                │
+│ ╰──────────────────────╯                                                                │
+│ in _find_and_load:1360                                                                  │
+│ ╭────────────────── locals ──────────────────╮                                          │
+│ │ module = <object object at 0x723a98180050> │                                          │
+│ │   name = 'app.main'                        │                                          │
+│ ╰────────────────────────────────────────────╯                                          │
+│ in _find_and_load_unlocked:1331                                                         │
+│ ╭────────────────────────────────────── locals ───────────────────────────────────────╮ │
+│ │         child = 'main'                                                              │ │
+│ │          name = 'app.main'                                                          │ │
+│ │        parent = 'app'                                                               │ │
+│ │ parent_module = <module 'app' from                                                  │ │
+│ │                 '/home/shasherazi/programming/we-mediate/backend/app/__init__.py'>  │ │
+│ │   parent_spec = ModuleSpec(name='app',                                              │ │
+│ │                 loader=<_frozen_importlib_external.SourceFileLoader object at       │ │
+│ │                 0x723a953103b0>,                                                    │ │
+│ │                 origin='/home/shasherazi/programming/we-mediate/backend/app/__init… │ │
+│ │                 submodule_search_locations=['/home/shasherazi/programming/we-media… │ │
+│ │          path = ['/home/shasherazi/programming/we-mediate/backend/app']             │ │
+│ │          spec = ModuleSpec(name='app.main',                                         │ │
+│ │                 loader=<_frozen_importlib_external.SourceFileLoader object at       │ │
+│ │                 0x723a953101d0>,                                                    │ │
+│ │                 origin='/home/shasherazi/programming/we-mediate/backend/app/main.p… │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────╯ │
+│ in _load_unlocked:935                                                                   │
+│ ╭────────────────────────────────────── locals ───────────────────────────────────────╮ │
+│ │ module = <module 'app.main' from                                                    │ │
+│ │          '/home/shasherazi/programming/we-mediate/backend/app/main.py'>             │ │
+│ │   spec = ModuleSpec(name='app.main',                                                │ │
+│ │          loader=<_frozen_importlib_external.SourceFileLoader object at              │ │
+│ │          0x723a953101d0>,                                                           │ │
+│ │          origin='/home/shasherazi/programming/we-mediate/backend/app/main.py')      │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────╯ │
+│ in exec_module:1026                                                                     │
+│ ╭────────────────────────────────────── locals ───────────────────────────────────────╮ │
+│ │   code = <code object <module> at 0x723a953cebb0, file                              │ │
+│ │          "/home/shasherazi/programming/we-mediate/backend/app/main.py", line 1>     │ │
+│ │ module = <module 'app.main' from                                                    │ │
+│ │          '/home/shasherazi/programming/we-mediate/backend/app/main.py'>             │ │
+│ │   self = <_frozen_importlib_external.SourceFileLoader object at 0x723a953101d0>     │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────╯ │
+│ in _call_with_frames_removed:488                                                        │
+│ ╭────────────────────────────────────── locals ───────────────────────────────────────╮ │
+│ │ args = (                                                                            │ │
+│ │        │   <code object <module> at 0x723a953cebb0, file                            │ │
+│ │        "/home/shasherazi/programming/we-mediate/backend/app/main.py", line 1>,      │ │
+│ │        │   {                                                                        │ │
+│ │        │   │   '__name__': 'app.main',                                              │ │
+│ │        │   │   '__doc__': None,                                                     │ │
+│ │        │   │   '__package__': 'app',                                                │ │
+│ │        │   │   '__loader__': <_frozen_importlib_external.SourceFileLoader object at │ │
+│ │        0x723a953101d0>,                                                             │ │
+│ │        │   │   '__spec__': ModuleSpec(name='app.main',                              │ │
+│ │        loader=<_frozen_importlib_external.SourceFileLoader object at                │ │
+│ │        0x723a953101d0>,                                                             │ │
+│ │        origin='/home/shasherazi/programming/we-mediate/backend/app/main.py'),       │ │
+│ │        │   │   '__file__':                                                          │ │
+│ │        '/home/shasherazi/programming/we-mediate/backend/app/main.py',               │ │
+│ │        │   │   '__cached__':                                                        │ │
+│ │        '/home/shasherazi/programming/we-mediate/backend/app/__pycache__/main.cpyth… │ │
+│ │        │   │   '__builtins__': {                                                    │ │
+│ │        │   │   │   '__name__': 'builtins',                                          │ │
+│ │        │   │   │   '__doc__': 'Built-in functions, types, exceptions, and other     │ │
+│ │        objects.\n\nThis module provides '+346,                                      │ │
+│ │        │   │   │   '__package__': '',                                               │ │
+│ │        │   │   │   '__loader__': <class '_frozen_importlib.BuiltinImporter'>,       │ │
+│ │        │   │   │   '__spec__': ModuleSpec(name='builtins', loader=<class            │ │
+│ │        '_frozen_importlib.BuiltinImporter'>, origin='built-in'),                    │ │
+│ │        │   │   │   '__build_class__': <built-in function __build_class__>,          │ │
+│ │        │   │   │   '__import__': <built-in function __import__>,                    │ │
+│ │        │   │   │   'abs': <built-in function abs>,                                  │ │
+│ │        │   │   │   'all': <built-in function all>,                                  │ │
+│ │        │   │   │   'any': <built-in function any>,                                  │ │
+│ │        │   │   │   ... +149                                                         │ │
+│ │        │   │   },                                                                   │ │
+│ │        │   │   'FastAPI': <class 'fastapi.applications.FastAPI'>,                   │ │
+│ │        │   │   'CORSMiddleware': <class                                             │ │
+│ │        'starlette.middleware.cors.CORSMiddleware'>,                                 │ │
+│ │        │   │   ... +1                                                               │ │
+│ │        │   }                                                                        │ │
+│ │        )                                                                            │ │
+│ │    f = <built-in function exec>                                                     │ │
+│ │ kwds = {}                                                                           │ │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                         │
+│ /home/shasherazi/programming/we-mediate/backend/app/main.py:5 in <module>               │
+│                                                                                         │
+│    2 from fastapi.middleware.cors import CORSMiddleware                                 │
+│    3                                                                                    │
+│    4 from .config import settings                                                       │
+│ ❱  5 from .database import test_connection                                              │
+│    6 from .routers import deals                                                         │
+│    7                                                                                    │
+│    8 app = FastAPI()                                                                    │
+│                                                                                         │
+│ ╭───────────────────────── locals ──────────────────────────╮                           │
+│ │ settings = <app.config.Settings object at 0x723a95309e80> │                           │
+│ ╰───────────────────────────────────────────────────────────╯                           │
+│                                                                                         │
+│ /home/shasherazi/programming/we-mediate/backend/app/database.py:3 in <module>           │
+│                                                                                         │
+│    1 from pymongo import MongoClient                                                    │
+│    2                                                                                    │
+│ ❱  3 from config import settings                                                        │
+│    4                                                                                    │
+│    5 client = MongoClient(settings.MONGODB_URI)                                         │
+│    6 db = client.get_database(settings.DATABASE_NAME)                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────╯
+ModuleNotFoundError: No module named 'config'

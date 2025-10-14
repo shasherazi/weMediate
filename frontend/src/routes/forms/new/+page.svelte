@@ -1,7 +1,7 @@
 <script lang="ts">
   import { PUBLIC_API_BASE_URL } from '$env/static/public';
-  import { goto } from '$app/navigation';
   import { LucideCopy } from 'lucide-svelte';
+  import { page } from '$app/state';
 
   let isCopied = $state<boolean>(false);
   let submitState = $state<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -17,7 +17,8 @@
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(`http://localhost:5173/forms/${dealId}`);
+      const fullUrl = `${page.url.origin}/forms/${dealId}`;
+      await navigator.clipboard.writeText(fullUrl);
       isCopied = true;
       setTimeout(() => (isCopied = false), 2000); // Reset after 2s
     } catch (err) {
@@ -43,7 +44,6 @@
 
     if (response.ok) {
       const data = await response.json();
-      console.log(data);
       dealId = data.deal_id;
       submitState = 'success';
       return;
@@ -68,7 +68,7 @@
         <input
           type="text"
           class="input"
-          placeholder="shasherazi"
+          placeholder="Enter your Discord username"
           required
           bind:value={sellerDiscordUsername}
         />
@@ -79,7 +79,7 @@
         <input
           type="text"
           class="input"
-          placeholder="Logitech MX Master 4"
+          placeholder="Enter product name"
           required
           bind:value={product}
         />
@@ -99,11 +99,11 @@
       </label>
 
       <small class="mt-1 block text-xs text-secondary-600-400">
-        <span>Total (You will receive): Rs. {price || 0}</span>
+        <span>Total (You will receive): Rs. {price.toLocaleString() || 0}</span>
         <br />
-        <span>Commission (1%): Rs. {commission || 0}</span>
+        <span>Commission (1%): Rs. {commission.toLocaleString() || 0}</span>
         <br />
-        <span>Total (Buyer pays): Rs. {totalBuyerPays || 0}</span>
+        <span>Total (Buyer pays): Rs. {totalBuyerPays.toLocaleString() || 0}</span>
       </small>
 
       {#if submitState === 'error'}
@@ -129,12 +129,12 @@
 
         <div class="flex items-center justify-between rounded-md bg-surface-200-800 p-4 font-mono">
           <a
-            href={`http://localhost:5173/forms/${dealId}`}
+            href={`/forms/${dealId}`}
             class="truncate text-sm underline"
             target="_blank"
             rel="noopener noreferrer"
           >
-            {`http://localhost:5173/forms/${dealId}`}
+            {`${page.url.origin}/forms/${dealId}`}
           </a>
           {#if isCopied}
             <span class="text-sm text-success-700-300">Copied!</span>
