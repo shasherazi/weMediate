@@ -17,5 +17,5 @@ def create_deal(deal: DealCreate):
 
 
 @router.patch("/{deal_id}/confirm", response_model=Deal)
-def confirm_deal(deal_id: str, buyer_data: BuyerConfirm):
-    return DealService.confirm_deal(deal_id, buyer_data)
+async def confirm_deal(deal_id: str, buyer_data: BuyerConfirm):
+    return await DealService.confirm_deal(deal_id, buyer_data)
